@@ -101,14 +101,168 @@
       border-radius: 9999px;
     }
 
+    /* Envelope Intro Styles & 3D Opening Animation */
+    .envelope-scene {
+      perspective: 1400px;
+    }
+
+    .envelope-wrapper {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.62s cubic-bezier(0.32, 1.15, 0.58, 1);
+    }
+
+    .envelope-flap-back {
+      z-index: 5 !important;
+    }
+
+    .envelope-card-peek {
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.28s, opacity 0.5s ease;
+    }
+
+    .envelope-seal {
+      transition: transform 0.3s ease, opacity 0.28s ease;
+    }
+
+    .envelope-open .envelope-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+      pointer-events: none;
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(-176deg);
+    }
+
+    .envelope-open .envelope-card-peek {
+      transform: translateY(-60%) scale(1.03);
+    }
+
+    .envelope-overlay-exit {
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .app-hidden {
+      opacity: 0;
+      transform: translateY(10px) scale(0.99);
+      pointer-events: none;
+    }
+
+    .app-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .card-enter {
+      .card-enter,
+      .envelope-flap,
+      .envelope-card-peek,
+      .envelope-seal,
+      .envelope-overlay-exit,
+      .app-visible {
         animation: none;
+        transition: none;
       }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[#1E4D5C] selection:text-white">
+
+  <!-- Envelope Intro Overlay -->
+  <div
+    id="envelope-overlay"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center px-4 py-8"
+  >
+    <div class="envelope-scene w-full max-w-[430px] flex flex-col items-center">
+      <button
+        id="envelope-btn"
+        onclick="openEnvelope()"
+        class="envelope-wrapper group relative w-full aspect-[1.48/1] cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#B88A44]/40 rounded-2xl"
+        aria-label="باز کردن پاکت کارت پستال روز پدر"
+      >
+        <!-- Envelope Back Layer -->
+        <div class="absolute inset-0 rounded-2xl bg-[#E7DEC9] border border-[#D4C4A3] shadow-2xl"></div>
+
+        <!-- Inner Postcard Peeking Out on Open -->
+        <div
+          id="envelope-peek"
+          class="envelope-card-peek absolute inset-x-4 top-3 bottom-3 z-10 rounded-xl bg-[#FCF9F4] border border-[#E5D4B3] shadow-md overflow-hidden flex flex-col"
+        >
+          <div class="airmail-stripe"></div>
+          <div class="flex-1 flex flex-col items-center justify-center px-4 text-center">
+            <span class="text-[11px] font-bold text-[#9A6F2E] mb-1">ویژه‌نامه روز پدر</span>
+            <p class="text-xl sm:text-2xl font-extrabold text-[#1E4D5C]">روز پدر مبارک!</p>
+            <p class="text-xs text-slate-500 mt-1">پدران دنیای کامپیوتر</p>
+          </div>
+        </div>
+
+        <!-- Envelope Front Pocket (Left, Right, Bottom Folds) -->
+        <div
+          class="absolute inset-0 z-20 rounded-2xl pointer-events-none"
+          style="
+            background: linear-gradient(135deg, #F7F1E5 0%, #EFE6D5 100%);
+            clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+          "
+        ></div>
+
+        <!-- Subtle Fold Lines on Pocket -->
+        <svg class="absolute inset-0 z-20 w-full h-full pointer-events-none rounded-2xl" viewBox="0 0 100 68" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="0,0 50,37 100,0" fill="none" stroke="#D8C8A8" stroke-width="0.6" />
+          <line x1="0" y1="68" x2="36" y2="27" stroke="#DFD2B8" stroke-width="0.45" />
+          <line x1="100" y1="68" x2="64" y2="27" stroke="#DFD2B8" stroke-width="0.45" />
+        </svg>
+
+        <!-- Bottom Airmail Accent on Envelope -->
+        <div class="airmail-stripe absolute bottom-0 inset-x-0 z-20 rounded-b-2xl opacity-85 pointer-events-none"></div>
+
+        <!-- Envelope Top Flap -->
+        <div
+          id="envelope-flap"
+          class="envelope-flap absolute inset-x-0 top-0 h-[58%] z-30 pointer-events-none"
+          style="
+            background: linear-gradient(180deg, #FCF9F4 0%, #F2E9D8 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            filter: drop-shadow(0 4px 6px rgba(30, 41, 59, 0.12));
+          "
+        ></div>
+
+        <!-- Wax Seal Button -->
+        <div
+          class="envelope-seal absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 z-40 w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full bg-gradient-to-br from-[#C89B54] via-[#B88A44] to-[#8C6429] text-[#FCF9F4] flex flex-col items-center justify-center shadow-lg ring-4 ring-[#FCF9F4]/80 group-hover:scale-105 transition-transform"
+        >
+          <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+          </svg>
+          <span class="text-[10px] font-extrabold tracking-tight">باز کردن</span>
+        </div>
+      </button>
+
+      <!-- Hint Text Below Envelope -->
+      <div class="mt-7 text-center space-y-1.5">
+        <p class="text-sm sm:text-base font-bold text-[#1E4D5C]">
+          یک کارت پستال ویژه برای روز پدر دارید
+        </p>
+        <p class="text-xs sm:text-sm text-slate-500">
+          برای باز شدن پاکت روی آن کلیک کنید
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Postcard App (revealed after envelope opens) -->
+  <div id="postcard-app" class="app-hidden min-h-screen flex flex-col justify-between">
 
   <!-- Top Subtle Header -->
   <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-2 flex items-center justify-between gap-3">
@@ -176,6 +330,7 @@
       برای ورق زدن کارت پستال می‌توانید از کلیدهای جهت‌نمای <kbd class="px-1.5 py-0.5 bg-[#FCF9F4] border border-[#E5D4B3] rounded text-slate-500 font-medium">→</kbd> و <kbd class="px-1.5 py-0.5 bg-[#FCF9F4] border border-[#E5D4B3] rounded text-slate-500 font-medium">←</kbd> استفاده کنید.
     </p>
   </footer>
+  </div>
 
   <script>
     /**
@@ -671,6 +826,31 @@
                   </svg>
                   <span>${card.replayLabel}</span>
                 </button>
+
+                <!-- Creator Attribution -->
+                <div class="mt-10 pt-6 border-t border-white/15 flex flex-col items-center">
+                  <span class="text-xs text-teal-100/70 mb-3">طراحی و تهیه شده توسط</span>
+                  <a
+                    href="https://t.me/SUMS_AYANDEH"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group inline-flex items-center gap-3.5 px-5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-[#E5D4B3]/30 hover:border-[#E5D4B3]/60 transition-all duration-200 shadow-sm"
+                  >
+                    <img
+                      src="images/ayandeh.png"
+                      alt="لوگوی انجمن علمی آینده"
+                      class="w-11 h-11 rounded-full object-cover ring-2 ring-[#E5D4B3]/60 group-hover:scale-105 transition-transform"
+                    />
+                    <div class="text-right">
+                      <span class="block text-sm sm:text-base font-bold text-white group-hover:text-[#F3E6CA] transition-colors">
+                        انجمن علمی آینده
+                      </span>
+                      <span class="block text-[11px] text-teal-100/75" dir="ltr">
+                        @SUMS_AYANDEH
+                      </span>
+                    </div>
+                  </a>
+                </div>
               </div>
             </div>
           </article>
@@ -720,8 +900,120 @@
       }
     }
 
+    let isEnvelopeOpen = false;
+    let isOpeningEnvelope = false;
+
+    function playEnvelopeOpenSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        // 1. Soft paper rustle / swoosh as flap opens & card slides out
+        const rustleDuration = 0.42;
+        const bufferSize = Math.floor(ctx.sampleRate * rustleDuration);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * 0.6;
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(900, now);
+        filter.frequency.exponentialRampToValueAtTime(2400, now + 0.18);
+        filter.frequency.exponentialRampToValueAtTime(1100, now + rustleDuration);
+        filter.Q.value = 1.4;
+
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.0001, now);
+        noiseGain.gain.linearRampToValueAtTime(0.11, now + 0.08);
+        noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + rustleDuration);
+
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        noise.start(now);
+        noise.stop(now + rustleDuration);
+
+        // 2. Warm gentle chime arpeggio as the postcard emerges
+        const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = now + 0.24 + idx * 0.09;
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, start);
+
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(0.055, start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.65);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.7);
+        });
+      } catch (_) {
+        // Ignore audio errors if blocked or unsupported
+      }
+    }
+
+    function openEnvelope() {
+      if (isEnvelopeOpen || isOpeningEnvelope) return;
+      isOpeningEnvelope = true;
+
+      const btn = document.getElementById('envelope-btn');
+      const flap = document.getElementById('envelope-flap');
+      const overlay = document.getElementById('envelope-overlay');
+      const app = document.getElementById('postcard-app');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      playEnvelopeOpenSound();
+      btn.classList.add('envelope-open');
+
+      if (reducedMotion) {
+        flap.classList.add('envelope-flap-back');
+        overlay.classList.add('hidden');
+        app.classList.remove('app-hidden');
+        app.classList.add('app-visible');
+        isEnvelopeOpen = true;
+        renderCard();
+        return;
+      }
+
+      // Drop flap behind the card once it swings past vertical so the paper slides out in front
+      setTimeout(() => {
+        flap.classList.add('envelope-flap-back');
+      }, 240);
+
+      // After flap opens and card peeks up, fade out envelope and reveal postcard
+      setTimeout(() => {
+        overlay.classList.add('envelope-overlay-exit');
+        app.classList.remove('app-hidden');
+        app.classList.add('app-visible');
+        renderCard();
+      }, 1050);
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        isEnvelopeOpen = true;
+      }, 1520);
+    }
+
     // Keyboard Arrow Navigation (RTL: Left = Next, Right = Previous)
     document.addEventListener('keydown', (event) => {
+      if (!isEnvelopeOpen) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          openEnvelope();
+        }
+        return;
+      }
       if (event.key === 'ArrowLeft') {
         changeCard(1);
       } else if (event.key === 'ArrowRight') {
@@ -736,6 +1028,7 @@
     }, { passive: true });
 
     document.addEventListener('touchend', (e) => {
+      if (!isEnvelopeOpen) return;
       const touchEndX = e.changedTouches[0].screenX;
       const diff = touchStartX - touchEndX;
       if (Math.abs(diff) > 50) {
