@@ -230,13 +230,20 @@
         <!-- Envelope Top Flap -->
         <div
           id="envelope-flap"
-          class="envelope-flap absolute inset-x-0 top-0 h-[58%] z-30 pointer-events-none"
-          style="
-            background: linear-gradient(180deg, #FCF9F4 0%, #F2E9D8 100%);
-            clip-path: polygon(0 0, 100% 0, 50% 100%);
-            filter: drop-shadow(0 4px 6px rgba(30, 41, 59, 0.12));
-          "
-        ></div>
+          class="envelope-flap absolute inset-x-0 top-0 h-[56%] z-30 pointer-events-none rounded-t-2xl overflow-hidden"
+          style="filter: drop-shadow(0 3px 5px rgba(30, 41, 59, 0.1));"
+        >
+          <div
+            class="w-full h-full border-t border-x border-[#D4C4A3] rounded-t-2xl"
+            style="
+              background: linear-gradient(180deg, #F7F1E5 0%, #EFE6D5 100%);
+              clip-path: polygon(0 0, 100% 0, 50% 100%);
+            "
+          ></div>
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,0 50,38 100,0" fill="none" stroke="#D8C8A8" stroke-width="0.6" />
+          </svg>
+        </div>
 
         <!-- Wax Seal Button -->
         <div
