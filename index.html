@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>روز پدر مبارک | پدران دنیای کامپیوتر</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Vazirmatn Font for Persian -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F4EFE6;
+      --card-ivory: #FCF9F4;
+      --ink-deep: #1E293B;
+      --teal-deep: #1E4D5C;
+      --teal-mid: #286274;
+      --gold-warm: #B88A44;
+      --gold-soft: #E5D4B3;
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(30, 77, 92, 0.045) 1px, transparent 1px),
+        radial-gradient(rgba(184, 138, 68, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--ink-deep);
+      overflow-x: hidden;
+    }
+
+    /* Postcard paper texture & shadow */
+    .postcard {
+      box-shadow:
+        0 20px 50px -20px rgba(30, 41, 59, 0.16),
+        0 4px 14px -4px rgba(30, 77, 92, 0.08);
+    }
+
+    /* Vintage airmail accent border on cover top edge */
+    .airmail-stripe {
+      height: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #1E4D5C 0px,
+        #1E4D5C 14px,
+        #FCF9F4 14px,
+        #FCF9F4 22px,
+        #B88A44 22px,
+        #B88A44 36px,
+        #FCF9F4 36px,
+        #FCF9F4 44px
+      );
+    }
+
+    /* Subtle postage-stamp frame for pioneer portraits */
+    .stamp-frame {
+      background-color: #FCF9F4;
+      padding: 8px;
+      border: 1.5px dashed rgba(184, 138, 68, 0.55);
+      border-radius: 1.25rem;
+      box-shadow: 0 6px 18px -6px rgba(30, 41, 59, 0.12);
+    }
+
+    /* Smooth card transition */
+    .card-enter {
+      animation: cardEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.988);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Subtle dashed divider on desktop postcard layout */
+    @media (min-width: 1024px) {
+      .postcard-divider {
+        border-inline-start: 1.5px dashed rgba(184, 138, 68, 0.38);
+      }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-paper);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9BFA9;
+      border-radius: 9999px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-enter {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[#1E4D5C] selection:text-white">
+
+  <!-- Top Subtle Header -->
+  <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-2 flex items-center justify-between gap-3">
+    <button
+      onclick="goToCard(0)"
+      class="flex items-center gap-2.5 text-slate-600 hover:text-[#1E4D5C] transition-colors text-right"
+      aria-label="بازگشت به روی کارت"
+    >
+      <span class="w-2.5 h-2.5 rounded-full bg-[#B88A44] shrink-0"></span>
+      <span class="text-xs sm:text-sm font-semibold">کارت پستال روز پدر</span>
+    </button>
+
+    <div
+      id="header-badge"
+      class="text-xs sm:text-sm font-bold text-[#1E4D5C] bg-[#FCF9F4] border border-[#E5D4B3] px-3.5 py-1 rounded-full shadow-sm"
+    >
+      تبریک روز پدر
+    </div>
+  </header>
+
+  <!-- Main Postcard Stage -->
+  <main class="flex-1 flex items-center justify-center w-full max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
+    <div id="card-stage" class="w-full">
+      <!-- Cards are dynamically rendered here -->
+    </div>
+  </main>
+
+  <!-- Bottom Navigation Controls -->
+  <footer class="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-5 pt-2">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3.5 bg-[#FCF9F4]/90 backdrop-blur-sm border border-[#E5D4B3]/80 rounded-2xl px-4 sm:px-5 py-3 shadow-sm">
+
+      <!-- Previous Button (Right side in RTL) -->
+      <button
+        id="prev-btn"
+        onclick="changeCard(-1)"
+        class="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-[#EFE9DD] hover:bg-[#E6DEC9] active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+        aria-label="کارت قبلی"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+        <span>قبلی</span>
+      </button>
+
+      <!-- Indicator Dots -->
+      <div id="dots-container" class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap" role="tablist" aria-label="نشانگر کارت‌ها">
+        <!-- Dots injected by JS -->
+      </div>
+
+      <!-- Next Button (Left side in RTL) -->
+      <button
+        id="next-btn"
+        onclick="changeCard(1)"
+        class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#1E4D5C] hover:bg-[#173B47] active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm"
+        aria-label="کارت بعدی"
+      >
+        <span id="next-btn-label">بعدی</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+    </div>
+
+    <p class="text-center text-xs text-slate-400 mt-2.5 hidden sm:block">
+      برای ورق زدن کارت پستال می‌توانید از کلیدهای جهت‌نمای <kbd class="px-1.5 py-0.5 bg-[#FCF9F4] border border-[#E5D4B3] rounded text-slate-500 font-medium">→</kbd> و <kbd class="px-1.5 py-0.5 bg-[#FCF9F4] border border-[#E5D4B3] rounded text-slate-500 font-medium">←</kbd> استفاده کنید.
+    </p>
+  </footer>
+
+  <script>
+    /**
+     * All portraits for the cover preview strip
+     */
+    const allPortraits = [
+      { name: 'چارلز بابیج', image: 'images/charles-babbage.jpg', initials: 'CB' },
+      { name: 'آلن تورینگ', image: 'images/alan-turing.jpg', initials: 'AT' },
+      { name: 'کن تامپسون', image: 'images/ken-thompson.jpg', initials: 'KT' },
+      { name: 'دنیس ریچی', image: 'images/dennis-ritchie.jpg', initials: 'DR' },
+      { name: 'وینت سرف', image: 'images/vint-cerf.jpg', initials: 'VC' },
+      { name: 'رابرت کان', image: 'images/robert-kahn.jpg', initials: 'RK' },
+      { name: 'تیم برنرز لی', image: 'images/tim-berners-lee.jpg', initials: 'TB' },
+      { name: 'فوجیو ماسوئوکا', image: 'images/fujio-masuoka.jpg', initials: 'FM' },
+      { name: 'رالف اچ. بائر', image: 'images/ralph-baer.jpg', initials: 'RB' }
+    ];
+
+    /**
+     * Postcard Pages:
+     * 0: Cover Greeting (Father's Day + tie-in to Fathers of Computing)
+     * 1-7: Fathers of Computing collectible cards
+     * 8: Closing Father's Day Wish
+     */
+    const cards = [
+      {
+        type: 'cover',
+        badge: 'تبریک روز پدر',
+        eyebrow: 'ویژه‌نامه روز پدر',
+        title: 'روز پدر مبارک!',
+        lead: 'به افتخار پدرانی که تکیه‌گاه زندگی ما هستند؛ و پدرانی که دنیای امروز را ساختند.',
+        message: [
+          'همان طور که پدرانمان با صبر، فکر و ساختن قدم‌به‌قدم، راهی امن و روشن برای ما می‌سازند، در تاریخ علم و فناوری هم پیشگامانی بودند که لقب «پدر» را به آن‌ها داده‌اند؛ مردانی که با ایده‌ها و تلاش‌هایشان کامپیوتر، اینترنت، حافظه و دنیای دیجیتال امروز را به ما هدیه دادند.',
+          'این کارت پستال کوچک، تبریکی صمیمانه برای روز پدر است؛ همراه با یادی کوتاه از پدران دنیای کامپیوتر.'
+        ],
+        cta: 'ورق زدن کارت پستال'
+      },
+      {
+        type: 'pioneer',
+        badge: 'کارت ۰۱ از ۰۷',
+        counter: '۰۱ / ۰۷',
+        headerTitle: 'چارلز بابیج | موتور تحلیلی',
+        tag: 'مبانی سخت‌افزار',
+        cardTitle: 'آنچه ساخت',
+        bullets: [
+          'موتور تفاضلی را طراحی کرد؛ یک ماشین‌حساب مکانیکی اولیه برای محاسبه خودکار توابع چندجمله‌ای.',
+          'موتور تحلیلی را ابداع کرد؛ نخستین طرح برای یک کامپیوتر مکانیکی همه‌منظوره و برنامه‌پذیر.',
+          'مفاهیم اصلی معماری را معرفی کرد که هنوز هم به کار می‌روند، از جمله واحد پردازش («آسیاب»)، حافظه («انبار») و انشعاب شرطی.'
+        ],
+        impact: 'طرح مفهومی کامپیوترهای همه‌منظوره مدرن را پایه‌گذاری کرد.',
+        pioneerLabel: 'پیشگام',
+        pioneers: [
+          {
+            initials: 'CB',
+            image: 'images/charles-babbage.jpg',
+            name: 'چارلز بابیج',
+            meta: '۱۷۹۱ – ۱۸۷۱ · ریاضی‌دان و مخترع'
+          }
+        ]
+      },
+      {
+        type: 'pioneer',
+        badge: 'کارت ۰۲ از ۰۷',
+        counter: '۰۲ / ۰۷',
+        headerTitle: 'آلن تورینگ | الگوریتم‌ها و محاسبات',
+        tag: 'علوم نظری کامپیوتر',
+        cardTitle: 'آنچه ساخت',
+        bullets: [
+          'مفاهیم الگوریتم و محاسبات را با ماشین تورینگ صورت‌بندی کرد و بنیاد ریاضی علوم کامپیوتر را بنا نهاد.',
+          'در جنگ جهانی دوم نقشی کلیدی در بلچلی پارک برای رمزگشایی از ماشین انیگما ایفا کرد.',
+          'آزمون تورینگ را به عنوان معیاری اثرگذار برای اندیشیدن به هوش ماشین پیشنهاد داد.'
+        ],
+        impact: 'تعریف کرد که محاسبه کردن برای یک ماشین به چه معناست و جرقه حوزه هوش مصنوعی را زد.',
+        pioneerLabel: 'پیشگام',
+        pioneers: [
+          {
+            initials: 'AT',
+            image: 'images/alan-turing.jpg',
+            name: 'آلن تورینگ',
+            meta: '۱۹۱۲ – ۱۹۵۴ · ریاضی‌دان و منطق‌دان'
+          }
+        ]
+      },
+      {
+        type: 'pioneer',
+        badge: 'کارت ۰۳ از ۰۷',
+        counter: '۰۳ / ۰۷',
+        headerTitle: 'کن تامپسون و دنیس ریچی | یونیکس و زبان <span dir="ltr">C</span>',
+        tag: 'سیستم‌عامل‌ها و زبان‌های برنامه‌نویسی',
+        cardTitle: 'آنچه ساختند',
+        bullets: [
+          'سیستم‌عامل یونیکس را در آزمایشگاه‌های بل به‌صورت مشترک ساختند و سیستم فایل سلسله‌مراتبی، شل و فلسفه طراحی ماژولار را معرفی کردند.',
+          'دنیس ریچی زبان برنامه‌نویسی <span dir="ltr">C</span> را ساخت که امکان نوشتن سیستم‌عامل‌ها را به‌صورت قابل حمل روی سخت‌افزارهای مختلف فراهم کرد.',
+          'کن تامپسون همچنین زبان <span dir="ltr">B</span> (پیش‌درآمد <span dir="ltr">C</span>) را توسعه داد و بعدها در ساخت <span dir="ltr">UTF-8</span> و زبان برنامه‌نویسی <span dir="ltr">Go</span> نیز مشارکت داشت.'
+        ],
+        impact: 'بنیان نرم‌افزاری لینوکس، <span dir="ltr">macOS</span>، اندروید و سرورهای مدرن را ساختند.',
+        pioneerLabel: 'سازندگان مشترک',
+        pioneers: [
+          {
+            initials: 'KT',
+            image: 'images/ken-thompson.jpg',
+            name: 'کن تامپسون',
+            meta: 'زاده ۱۹۴۳ · دانشمند کامپیوتر'
+          },
+          {
+            initials: 'DR',
+            image: 'images/dennis-ritchie.jpg',
+            name: 'دنیس ریچی',
+            meta: '۱۹۴۱ – ۲۰۱۱ · دانشمند کامپیوتر'
+          }
+        ]
+      },
+      {
+        type: 'pioneer',
+        badge: 'کارت ۰۴ از ۰۷',
+        counter: '۰۴ / ۰۷',
+        headerTitle: 'وینت سرف و رابرت کان | <span dir="ltr">TCP/IP</span> و اینترنت',
+        tag: 'معماری شبکه‌ها',
+        cardTitle: 'آنچه ساختند',
+        bullets: [
+          'پروتکل کنترل انتقال و پروتکل اینترنت (<span dir="ltr">TCP/IP</span>)، زبان ارتباطی بنیادین اینترنت، را به‌صورت مشترک طراحی کردند.',
+          'مسئله نحوه تبادل قابل اعتماد بسته‌های داده میان شبکه‌های کامپیوتری مجزا و مستقل را حل کردند.',
+          'مدل شبکه‌سازی با معماری باز آن‌ها به آرپانت (<span dir="ltr">ARPANET</span>) اجازه داد به اینترنت جهانی تبدیل شود.'
+        ],
+        impact: 'به دلیل اتصال شبکه‌های جهان، به طور گسترده به عنوان پدران اینترنت شناخته می‌شوند.',
+        pioneerLabel: 'سازندگان مشترک',
+        pioneers: [
+          {
+            initials: 'VC',
+            image: 'images/vint-cerf.jpg',
+            name: 'وینت سرف',
+            meta: 'زاده ۱۹۴۳ · پیشگام اینترنت'
+          },
+          {
+            initials: 'RK',
+            image: 'images/robert-kahn.jpg',
+            name: 'رابرت کان',
+            meta: 'زاده ۱۹۳۸ · مهندس برق'
+          }
+        ]
+      },
+      {
+        type: 'pioneer',
+        badge: 'کارت ۰۵ از ۰۷',
+        counter: '۰۵ / ۰۷',
+        headerTitle: 'تیم برنرز لی | شبکه جهانی وب',
+        tag: 'فضای جهانی اطلاعات',
+        cardTitle: 'آنچه ساخت',
+        bullets: [
+          'شبکه جهانی وب را در سال ۱۹۸۹ هنگام کار در سرن (<span dir="ltr">CERN</span>) اختراع کرد تا پژوهشگران بتوانند اطلاعات را در سراسر جهان به اشتراک بگذارند.',
+          'سه رکن اصلی وب را ساخت: <span dir="ltr">HTML</span>، <span dir="ltr">HTTP</span> و <span dir="ltr">URL</span>.',
+          'نخستین مرورگر و وب‌سرور را ساخت و بعدها کنسرسیوم وب جهان‌گستر (<span dir="ltr">W3C</span>) را برای باز نگه داشتن استانداردهای وب تأسیس کرد.'
+        ],
+        impact: 'اینترنت را از یک شبکه تخصصی به یک بستر دسترس‌پذیر و روزمره تبدیل کرد.',
+        pioneerLabel: 'پیشگام',
+        pioneers: [
+          {
+            initials: 'TB',
+            image: 'images/tim-berners-lee.jpg',
+            name: 'تیم برنرز لی',
+            meta: 'زاده ۱۹۵۵ · دانشمند کامپیوتر'
+          }
+        ]
+      },
+      {
+        type: 'pioneer',
+        badge: 'کارت ۰۶ از ۰۷',
+        counter: '۰۶ / ۰۷',
+        headerTitle: 'فوجیو ماسوئوکا | حافظه فلش',
+        tag: 'ذخیره‌سازی حالت جامد',
+        cardTitle: 'آنچه ساخت',
+        bullets: [
+          'حافظه فلش (هر دو نوع <span dir="ltr">NOR</span> و <span dir="ltr">NAND</span>) را در دهه ۱۹۸۰ هنگام کار در توشیبا اختراع کرد.',
+          'تراشه حافظه‌ای غیرفرار طراحی کرد که می‌توانست به‌صورت الکترونیکی و در بلوک‌ها پاک و بازنویسی شود — «در یک چشم به هم زدن» (<span dir="ltr">in a flash</span>).',
+          'امکان ذخیره‌سازی فشرده، بادوام و با ظرفیت بالا بدون قطعات مکانیکی متحرک را فراهم کرد.'
+        ],
+        impact: 'ساخت درایوهای <span dir="ltr">SSD</span>، گوشی‌های هوشمند، فلش‌مموری‌ها و دستگاه‌های الکترونیکی قابل حمل مدرن را ممکن ساخت.',
+        pioneerLabel: 'پیشگام',
+        pioneers: [
+          {
+            initials: 'FM',
+            image: 'images/fujio-masuoka.jpg',
+            name: 'فوجیو ماسوئوکا',
+            meta: 'زاده ۱۹۴۳ · مهندس برق'
+          }
+        ]
+      },
+      {
+        type: 'pioneer',
+        badge: 'کارت ۰۷ از ۰۷',
+        counter: '۰۷ / ۰۷',
+        headerTitle: 'رالف اچ. بائر | کنسول‌های بازی ویدیویی خانگی',
+        tag: 'سرگرمی تعاملی',
+        cardTitle: 'آنچه ساخت',
+        bullets: [
+          'در اواسط دهه ۱۹۶۰ ایده انجام بازی‌های تعاملی روی یک تلویزیون خانگی معمولی را مطرح کرد.',
+          'نمونه اولیه «جعبه قهوه‌ای» (<span dir="ltr">Brown Box</span>) را توسعه داد که به <span dir="ltr">Magnavox Odyssey</span> (۱۹۷۲) تبدیل شد — نخستین کنسول تجاری بازی ویدیویی خانگی در جهان.',
+          'همچنین نخستین تفنگ نوری جانبی بازی ویدیویی و بازی الکترونیکی محبوب <span dir="ltr">Simon</span> را اختراع کرد.'
+        ],
+        impact: 'با راه‌اندازی صنعت بازی‌های خانگی، عنوان پدر بازی‌های ویدیویی را به دست آورد.',
+        pioneerLabel: 'پیشگام',
+        pioneers: [
+          {
+            initials: 'RB',
+            image: 'images/ralph-baer.jpg',
+            name: 'رالف اچ. بائر',
+            meta: '۱۹۲۲ – ۲۰۱۴ · مهندس و مخترع'
+          }
+        ]
+      },
+      {
+        type: 'closing',
+        badge: 'پشت کارت',
+        eyebrow: 'با عشق و احترام',
+        title: 'سایه‌تان همیشه مستدام',
+        message: 'هر سازه بزرگی در تاریخ — چه دنیای دیجیتال و چه یک خانواده گرم — با فکر، صبر و عشق یک پدر پایدار می‌ماند.',
+        wish: 'روز پدر مبارک! آرزوی سلامتی، آرامش و لبخند همیشگی برای شما.',
+        replayLabel: 'بازگشت به روی کارت'
+      }
+    ];
+
+    let currentIndex = 0;
+
+    function renderStampSvg() {
+      return `
+        <svg viewBox="0 0 110 110" class="w-20 h-20 sm:w-24 sm:h-24 text-[#B88A44]/85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="55" cy="55" r="49" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="55" cy="55" r="40" stroke="currentColor" stroke-width="1"/>
+          <circle cx="55" cy="55" r="24" stroke="currentColor" stroke-width="1" stroke-opacity="0.55"/>
+          <!-- Minimal geometric circuit / heart-spark icon -->
+          <path d="M55 41V49M55 61V69M41 55H49M61 55H69" stroke="#1E4D5C" stroke-width="2" stroke-linecap="round"/>
+          <rect x="49" y="49" width="12" height="12" rx="2.5" stroke="#1E4D5C" stroke-width="2" fill="#FCF9F4"/>
+          <circle cx="55" cy="55" r="2" fill="#B88A44"/>
+          <text x="55" y="29" text-anchor="middle" fill="#1E4D5C" font-size="9" font-weight="700" font-family="Vazirmatn, sans-serif">روز پدر</text>
+          <text x="55" y="88" text-anchor="middle" fill="#B88A44" font-size="8.5" font-weight="700" font-family="Vazirmatn, sans-serif">مبارک</text>
+        </svg>
+      `;
+    }
+
+    function renderCard() {
+      const stage = document.getElementById('card-stage');
+      const headerBadge = document.getElementById('header-badge');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const nextBtnLabel = document.getElementById('next-btn-label');
+      const card = cards[currentIndex];
+
+      headerBadge.textContent = card.badge;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === cards.length - 1;
+      nextBtnLabel.textContent = currentIndex === 0 ? 'شروع' : 'بعدی';
+
+      if (card.type === 'cover') {
+        const previewStrip = allPortraits
+          .map(
+            (p) => `
+              <div
+                class="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden ring-2 ring-[#FCF9F4] shadow-sm bg-[#1E4D5C] text-white flex items-center justify-center text-xs font-bold shrink-0"
+                title="${p.name}"
+              >
+                <img
+                  src="${p.image}"
+                  alt="${p.name}"
+                  class="w-full h-full object-cover object-top"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <span class="hidden w-full h-full items-center justify-center">${p.initials}</span>
+              </div>
+            `
+          )
+          .join('');
+
+        stage.innerHTML = `
+          <article class="card-enter postcard w-full bg-[#FCF9F4] border border-[#E5D4B3] rounded-3xl overflow-hidden">
+            <div class="airmail-stripe"></div>
+
+            <div class="p-6 sm:p-10 md:p-14 relative">
+              <!-- Subtle decorative corner glow -->
+              <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#1E4D5C]/[0.04] pointer-events-none"></div>
+              <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#B88A44]/[0.06] pointer-events-none"></div>
+
+              <div class="relative z-10 flex flex-col lg:flex-row lg:items-start justify-between gap-8">
+                
+                <!-- Right column (main greeting in RTL) -->
+                <div class="flex-1 max-w-2xl">
+                  <div class="flex items-center justify-between gap-4 mb-5">
+                    <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1E4D5C] bg-[#1E4D5C]/10 px-4 py-1.5 rounded-full">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#B88A44]"></span>
+                      ${card.eyebrow}
+                    </span>
+
+                    <!-- Compact stamp on mobile -->
+                    <div class="lg:hidden -rotate-6 opacity-90 shrink-0">
+                      ${renderStampSvg()}
+                    </div>
+                  </div>
+
+                  <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#1E4D5C] leading-[1.25] mb-4">
+                    ${card.title}
+                  </h1>
+
+                  <p class="text-lg sm:text-xl font-semibold text-[#9A6F2E] leading-relaxed mb-6">
+                    ${card.lead}
+                  </p>
+
+                  <div class="space-y-3.5 text-sm sm:text-base text-slate-600 leading-8 mb-8 border-r-2 border-[#E5D4B3] pr-4">
+                    ${card.message.map((p) => `<p>${p}</p>`).join('')}
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                    <button
+                      onclick="goToCard(1)"
+                      class="inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-2xl bg-[#1E4D5C] text-white font-bold text-base hover:bg-[#173B47] active:scale-[0.98] transition-all shadow-md"
+                    >
+                      <span>${card.cta}</span>
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Left decorative postal column (desktop) -->
+                <div class="hidden lg:flex flex-col items-center justify-between gap-8 pt-2 min-w-[200px] postcard-divider pr-8">
+                  <div class="-rotate-6">
+                    ${renderStampSvg()}
+                  </div>
+                  <div class="text-center space-y-2 border-t border-dashed border-[#E5D4B3] pt-5 w-full">
+                    <p class="text-xs font-bold text-[#1E4D5C]">پدران دنیای کامپیوتر</p>
+                    <p class="text-xs text-slate-500 leading-relaxed">۷ کارت کوتاه<br>از ۹ پیشگام ماندگار</p>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Overlapping portrait preview strip tying cover to the cards -->
+              <div class="relative z-10 mt-9 pt-6 border-t border-dashed border-[#E5D4B3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <span class="text-xs sm:text-sm font-semibold text-slate-500">
+                  همراه با معرفی ۹ پیشگام بزرگ دنیای کامپیوتر:
+                </span>
+                <div class="flex items-center -space-x-2.5 space-x-reverse overflow-x-auto pb-1">
+                  ${previewStrip}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      } else if (card.type === 'pioneer') {
+        const bulletsHtml = card.bullets
+          .map(
+            (bullet) => `
+              <li class="flex items-start gap-3 text-sm sm:text-base text-slate-700 leading-7">
+                <span class="mt-2.5 w-2 h-2 rounded-full bg-[#B88A44] shrink-0"></span>
+                <span>${bullet}</span>
+              </li>
+            `
+          )
+          .join('');
+
+        const pioneersHtml = card.pioneers
+          .map(
+            (p) => `
+              <div class="flex flex-col items-center text-center w-full">
+                <div class="stamp-frame mb-3.5">
+                  <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-[#1E4D5C] text-white flex items-center justify-center text-2xl sm:text-3xl font-extrabold overflow-hidden">
+                    <img
+                      src="${p.image}"
+                      alt="${p.name}"
+                      class="w-full h-full object-cover object-top"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <span class="hidden w-full h-full items-center justify-center">${p.initials}</span>
+                  </div>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-[#1E4D5C]">
+                  ${p.name}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1 font-medium leading-snug">
+                  ${p.meta}
+                </p>
+              </div>
+            `
+          )
+          .join('');
+
+        const pioneerGridClass =
+          card.pioneers.length > 1
+            ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-5 w-full'
+            : 'flex flex-col items-center justify-center w-full max-w-xs mx-auto';
+
+        stage.innerHTML = `
+          <article class="card-enter postcard w-full bg-[#FCF9F4] border border-[#E5D4B3] rounded-3xl overflow-hidden">
+            <div class="airmail-stripe"></div>
+
+            <div class="p-5 sm:p-8 md:p-10">
+              <!-- Card Heading -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-4 border-b border-dashed border-[#E5D4B3]">
+                <div>
+                  <span class="inline-block text-xs font-bold text-[#9A6F2E] mb-1">
+                    کارت ${card.counter}
+                  </span>
+                  <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#1E4D5C] leading-snug">
+                    ${card.headerTitle}
+                  </h2>
+                </div>
+                <span class="inline-block text-xs font-bold text-[#1E4D5C] bg-[#1E4D5C]/10 px-3.5 py-1.5 rounded-full">
+                  ${card.tag}
+                </span>
+              </div>
+
+              <!-- Two-panel postcard layout: Photos ON TOP on phones, side-by-side on desktop -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                
+                <!-- Story / Info Panel (Right in RTL desktop, Bottom on mobile) -->
+                <div class="order-2 lg:order-1 lg:col-span-7 flex flex-col justify-between gap-6">
+                  <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-800 mb-3.5">
+                      ${card.cardTitle}
+                    </h3>
+                    <ul class="space-y-3">
+                      ${bulletsHtml}
+                    </ul>
+                  </div>
+
+                  <!-- Impact Highlight -->
+                  <div class="bg-[#1E4D5C] text-white rounded-2xl p-4 sm:p-5 shadow-sm">
+                    <p class="text-xs font-bold text-[#E5D4B3] mb-1">
+                      تأثیر ماندگار
+                    </p>
+                    <p class="text-sm sm:text-base font-medium leading-relaxed">
+                      ${card.impact}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Portrait Stamp Panel (Left in RTL desktop, TOP on mobile) -->
+                <div class="order-1 lg:order-2 lg:col-span-5 postcard-divider lg:pr-8 flex flex-col justify-between bg-[#F6F1E7]/70 lg:bg-transparent rounded-2xl lg:rounded-none p-5 lg:p-0 border border-[#E5D4B3]/60 lg:border-0">
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-bold text-[#9A6F2E]">
+                      ${card.pioneerLabel}
+                    </span>
+                    <span class="w-2 h-2 rounded-full bg-[#B88A44]/70"></span>
+                  </div>
+
+                  <div class="flex-1 flex items-center justify-center py-2">
+                    <div class="${pioneerGridClass}">
+                      ${pioneersHtml}
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </article>
+        `;
+      } else if (card.type === 'closing') {
+        stage.innerHTML = `
+          <article class="card-enter postcard w-full bg-[#1E4D5C] text-white border border-[#1E4D5C] rounded-3xl overflow-hidden">
+            <div class="airmail-stripe"></div>
+
+            <div class="p-8 sm:p-12 md:p-16 text-center relative overflow-hidden">
+              <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-white/5 pointer-events-none"></div>
+              <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-[#B88A44]/15 pointer-events-none"></div>
+
+              <div class="relative z-10 max-w-2xl mx-auto">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/10 border border-[#E5D4B3]/40 text-[#E5D4B3] mb-6">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                  </svg>
+                </div>
+
+                <span class="block text-xs sm:text-sm font-bold text-[#E5D4B3] mb-3">
+                  ${card.eyebrow}
+                </span>
+
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-[1.3] mb-6">
+                  ${card.title}
+                </h2>
+
+                <p class="text-base sm:text-lg text-teal-50/90 leading-8 mb-5">
+                  ${card.message}
+                </p>
+
+                <p class="text-lg sm:text-xl font-bold text-[#F3E6CA] mb-10">
+                  ${card.wish}
+                </p>
+
+                <button
+                  onclick="goToCard(0)"
+                  class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-[#FCF9F4] text-[#1E4D5C] font-bold text-base hover:bg-white active:scale-[0.98] transition-all shadow-md"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+                  </svg>
+                  <span>${card.replayLabel}</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      renderDots();
+    }
+
+    function renderDots() {
+      const dotsContainer = document.getElementById('dots-container');
+      dotsContainer.innerHTML = cards
+        .map((card, index) => {
+          const isActive = index === currentIndex;
+          const label = card.badge;
+          return `
+            <button
+              onclick="goToCard(${index})"
+              title="${label}"
+              aria-label="${label}"
+              aria-selected="${isActive}"
+              class="h-2.5 rounded-full transition-all duration-300 ${
+                isActive
+                  ? 'w-7 bg-[#1E4D5C]'
+                  : 'w-2.5 bg-[#D5C9B2] hover:bg-[#B88A44]'
+              }"
+            ></button>
+          `;
+        })
+        .join('');
+    }
+
+    function changeCard(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < cards.length) {
+        currentIndex = next;
+        renderCard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function goToCard(index) {
+      if (index >= 0 && index < cards.length) {
+        currentIndex = index;
+        renderCard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Keyboard Arrow Navigation (RTL: Left = Next, Right = Previous)
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        changeCard(1);
+      } else if (event.key === 'ArrowRight') {
+        changeCard(-1);
+      }
+    });
+
+    // Touch Swipe Support for Mobile
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        changeCard(diff > 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    window.addEventListener('DOMContentLoaded', renderCard);
+  </script>
+</body>
+</html>
